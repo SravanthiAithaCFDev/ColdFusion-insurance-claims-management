@@ -1,334 +1,192 @@
 # Insurance Claims Management System
-### Legacy ColdFusion MVC Architecture | Model-Glue | ColdSpring | SQL Server
+### ColdFusion | Model-Glue | ColdSpring | SQL Server
 
-## Project Overview
+## About This Project
 
-This project demonstrates enterprise application development
-using traditional Adobe ColdFusion frameworks and insurance
-business processes.
+I created this repository to demonstrate my experience
+working with enterprise ColdFusion applications in the
+insurance domain.
 
-The project is inspired by my professional experience working
-with insurance applications at Markel Insurance, where I
-worked with Model-Glue and ColdSpring frameworks.
+I spent approximately Five years working with insurance
+applications, including my experience at Markel Insurance.
 
-The objective is to demonstrate how insurance claims
-functionality can be implemented using Model-Glue MVC
-architecture, ColdSpring dependency injection, ColdFusion
-Components (CFCs), and Microsoft SQL Server.
+During that time, I worked with applications developed
+using ColdFusion, Model-Glue, and ColdSpring.
 
-The application will model a simplified insurance claims
-management workflow using fictional policies, claims,
-adjusters, and claim activity records.
+I wanted to recreate a simplified insurance claims
+management application using a similar architectural
+approach to demonstrate the technologies and development
+practices I worked with.
 
-**Project Status:** In Development
+The project focuses on insurance business functionality,
+MVC architecture, dependency injection, database
+integration, and application maintenance.
 
-**Target Environment:** Adobe ColdFusion 2018
-(Historical development demonstration)
+All application code and insurance data will be
+independently developed for this portfolio.
 
-**Frameworks:** Model-Glue and ColdSpring
-
-> The exact framework versions and their compatibility with
-> ColdFusion 2018 will be verified before implementation.
+**Project Status: In Development**
 
 ---
 
-## Professional Background
+## Why I Chose This Project
 
-I am an Adobe Certified ColdFusion Developer with over
-14 years of professional IT experience, including
-approximately Five years working with insurance
-business applications.
+One of the areas I enjoyed working with in the
+insurance domain was claims-related functionality.
 
-My experience includes:
+Insurance applications involve business rules,
+data validation, database interactions, and
+different workflows depending on the application
+and business requirements.
 
-- Enterprise ColdFusion application development
-- Insurance business process understanding
-- Claims-related application functionality
-- Application maintenance and enhancement
-- Database-driven application development
-- Model-Glue MVC framework
-- ColdSpring dependency injection
-- Production troubleshooting
-- Collaboration with developers, testers, and business teams
+I wanted this project to demonstrate not only
+my ColdFusion development skills but also my
+understanding of insurance business processes.
 
-This project provides an independently developed
-demonstration of the architectural patterns and technical
-concepts encountered in enterprise insurance applications.
+Rather than developing a simple CRUD application,
+my goal is to demonstrate how different application
+components work together to support claims
+management functionality.
 
 ---
 
-## Business Problem
+## Technology Stack
 
-Insurance companies need applications to manage claims
-throughout their lifecycle, from initial registration
-through investigation, review, and resolution.
+| Technology | Purpose |
+|------------|---------|
+| Adobe ColdFusion | Backend application development |
+| CFML / CFCs | Business logic and application components |
+| Model-Glue | MVC architecture and event handling |
+| ColdSpring | Dependency injection and component management |
+| SQL Server | Database operations |
+| HTML / CSS | User interface |
+| JavaScript | Client-side interactions |
+| Visual Studio Code | Development and troubleshooting |
+| Git / GitHub | Version control and documentation |
 
-Claims management applications support activities such as:
+### ColdFusion Version
 
-- Registering insurance claims
-- Associating claims with policies
-- Assigning claims to adjusters
-- Tracking claim statuses
-- Maintaining claim notes
-- Recording claim activity history
-- Searching and retrieving claim information
+I am planning to use ColdFusion 2018 as the
+historical target environment for this project.
 
-This project models these processes using simplified,
-fictional business rules.
+This reflects the approximate technology period
+of my previous insurance application experience.
 
-It does not reproduce Markel's internal business logic
-or proprietary claims management systems.
+The exact Model-Glue and ColdSpring framework
+versions will be selected and tested before
+implementing the application.
 
----
-
-## Project Objectives
-
-### Business Objectives
-
-- Demonstrate insurance claims registration.
-- Maintain fictional policy and claim records.
-- Support claim searches and filtering.
-- Track claim status changes.
-- Demonstrate claim assignment.
-- Maintain claim notes and activity history.
-- Illustrate insurance business-rule validation.
-
-### Technical Objectives
-
-- Demonstrate traditional ColdFusion MVC architecture.
-- Implement Model-Glue event handling and controllers.
-- Use ColdSpring for dependency injection.
-- Develop reusable ColdFusion Components.
-- Separate presentation, business logic, and data access.
-- Integrate the application with Microsoft SQL Server.
-- Implement parameterized database queries.
-- Demonstrate application validation and error handling.
-- Document testing and troubleshooting practices.
+The project is intended as a legacy enterprise
+architecture demonstration, not as a recommendation
+to use these frameworks for new production systems.
 
 ---
 
-# Technology Stack
+## Application Architecture
 
-| Category | Technology |
-|----------|------------|
-| Application Server | Adobe ColdFusion 2018 (Target) |
-| Programming Language | CFML |
-| MVC Framework | Model-Glue |
-| Dependency Injection | ColdSpring |
-| Business Components | ColdFusion Components (CFCs) |
-| Database | Microsoft SQL Server |
-| Frontend | HTML5, CSS3, JavaScript |
-| Development Tools | Visual Studio Code |
-| Version Control | Git / GitHub |
-| Testing | Manual Functional Testing |
+I plan to follow the MVC architecture used
+in traditional Model-Glue applications.
 
-### Why Use Legacy Frameworks?
+The goal is to keep application responsibilities
+separated rather than placing business logic
+directly inside ColdFusion pages.
 
-This project intentionally focuses on traditional
-enterprise ColdFusion application architecture.
+### Model-Glue
 
-The purpose is to demonstrate experience with
-framework-based legacy applications rather than
-recommend these frameworks for new production systems.
+Model-Glue will manage application events
+and coordinate requests between controllers
+and views.
 
-Model-Glue will be used to illustrate MVC design,
-event-driven request handling, and controllers.
+For example, when a user requests the
+Claims Dashboard, the framework will route
+the request to the appropriate controller.
 
-ColdSpring will be used to demonstrate dependency
-injection and component management.
+### ColdSpring
 
-The project will also document any compatibility
-issues encountered when running the selected
-framework versions in ColdFusion 2018.
+ColdSpring will manage dependencies between
+ColdFusion Components.
 
----
+Instead of creating service and data access
+objects throughout the application, I plan
+to configure these dependencies centrally.
 
-# Application Architecture
+### ColdFusion Components
 
-The proposed application will follow a layered
-MVC architecture.
-
-## 1. Presentation Layer
-
-**Technologies:** ColdFusion views, HTML, CSS, JavaScript
-
-Responsibilities:
-
-- Present claims information.
-- Display claim registration forms.
-- Render claim details.
-- Provide search and filtering.
-- Display validation messages.
-
-## 2. Controller Layer
-
-**Technology:** Model-Glue
-
-Responsibilities:
-
-- Handle application events.
-- Coordinate user requests.
-- Invoke business services.
-- Prepare data for presentation.
-- Control application navigation.
-
-## 3. Business Logic Layer
-
-**Technology:** ColdFusion Components (CFCs)
-
-Examples:
-
-- ClaimService.cfc
-- PolicyService.cfc
-- ValidationService.cfc
-
-Responsibilities:
-
-- Validate claims information.
-- Apply simplified business rules.
-- Process claim registration.
-- Manage claim status changes.
-- Coordinate claim-related operations.
-
-## 4. Dependency Injection Layer
-
-**Technology:** ColdSpring
-
-Responsibilities:
-
-- Configure application services.
-- Manage CFC dependencies.
-- Inject required components.
-- Reduce tight coupling between application layers.
+The application will use CFCs for business
+logic and database operations.
 
 For example:
 
-ClaimController uses ClaimService.
-
-ClaimService uses ClaimDAO.
-
-ColdSpring will manage the required dependencies
-based on the framework configuration.
-
-## 5. Data Access Layer
-
-**Technology:** ColdFusion Components and SQL Server
-
-Examples:
-
+- ClaimController.cfc
+- ClaimService.cfc
 - ClaimDAO.cfc
-- PolicyDAO.cfc
-- AdjusterDAO.cfc
+- ValidationService.cfc
 
-Responsibilities:
-
-- Retrieve claim information.
-- Insert new claims.
-- Update claim records.
-- Execute parameterized queries.
-- Manage database transactions.
+This approach will help demonstrate how
+controllers, services, and data access
+components work together.
 
 ---
 
-# Planned Application Modules
+## Planned Application Functionality
 
-## Module 1: Claims Dashboard
+### 1. Claims Dashboard
 
-Displays fictional insurance claims in a
-centralized dashboard.
+The first module will display fictional
+insurance claim records.
 
-### Features
+Planned functionality includes:
 
-- View registered claims.
-- Search by claim number.
-- Filter claims by status.
-- View associated policy information.
-- Navigate to claim details.
+- View existing claims
+- Search by claim number
+- Filter claims by status
+- Open claim details
 
-### Technical Demonstrations
+This module will demonstrate Model-Glue
+event handling, ColdSpring service
+configuration, and SQL Server integration.
 
-- Model-Glue controller events
-- ColdSpring service injection
-- ColdFusion queries
-- SQL Server data retrieval
-- Dynamic ColdFusion views
+### 2. Claim Registration
 
----
+This module will allow users to register
+a fictional insurance claim.
 
-## Module 2: Claim Registration
+Planned functionality includes:
 
-Allows users to register new fictional claims.
+- Select an insurance policy
+- Enter claim information
+- Record date of loss
+- Enter claim description
+- Validate required fields
+- Save the claim record
 
-### Features
+I plan to handle the validation and
+processing logic through CFCs.
 
-- Enter claim information.
-- Select an existing policy.
-- Record date of loss.
-- Enter claim description.
-- Validate required fields.
-- Save claim information.
+### 3. Claim Details
 
-### Technical Demonstrations
+This module will display information
+associated with an existing claim.
 
-- ColdFusion form processing
-- Server-side validation
-- ClaimService business logic
-- ClaimDAO database operations
-- SQL transactions
-- Error handling
-
----
-
-## Module 3: Claim Details
-
-Displays information associated with
-an existing claim.
-
-### Features
+Information will include:
 
 - Claim number
-- Policy information
-- Date of loss
+- Related policy
 - Claim status
 - Assigned adjuster
 - Claim description
 - Claim activity
 
-### Technical Demonstrations
+This will demonstrate SQL joins and
+passing data between the controller,
+service, and presentation layers.
 
-- Controller-to-service communication
-- Database joins
-- CFC methods
-- Dynamic view rendering
+### 4. Claim Status Updates
 
----
+This module will allow users to update
+claim status using simplified business rules.
 
-## Module 4: Claim Assignment
-
-Demonstrates assigning claims to fictional adjusters.
-
-### Features
-
-- Assign an adjuster to a claim.
-- Update an existing assignment.
-- View assigned claims.
-- Track assignment changes.
-
-### Technical Demonstrations
-
-- Model-Glue events
-- Service-layer business logic
-- ColdSpring dependency management
-- Database updates
-- Data validation
-
----
-
-## Module 5: Claim Status Management
-
-Demonstrates claim status updates.
-
-### Sample Statuses
+Example statuses include:
 
 - Open
 - Under Review
@@ -336,88 +194,63 @@ Demonstrates claim status updates.
 - Approved
 - Closed
 
-These statuses are fictional demonstration values
-and are not intended to represent insurer-specific rules.
+These are demonstration values and do not
+represent Markel's actual business rules.
 
-### Technical Demonstrations
+### 5. Claim Assignment
 
-- Form processing
-- Business-rule validation
-- SQL updates
+This module will demonstrate assigning
+claims to fictional adjusters.
+
+The application will maintain the
+relationship between claims and adjusters
+using SQL Server.
+
+### 6. Claim Notes and History
+
+This module will maintain selected
+claim activities.
+
+Planned functionality includes:
+
+- Adding claim notes
+- Viewing claim activity
+- Recording status changes
+- Tracking modification timestamps
+
+---
+
+## Database Design
+
+I plan to use Microsoft SQL Server
+for this application.
+
+The initial database will include:
+
+- Policy
+- Claim
+- Adjuster
+- ClaimNote
+- ClaimHistory
+
+I will use this project to demonstrate:
+
+- Database relationships
+- Primary and foreign keys
+- SQL joins
+- Parameterized queries
 - Database transactions
+- Data validation
 - Error handling
 
 ---
 
-## Module 6: Claim Notes and Activity History
-
-Maintains fictional claim notes and activity records.
-
-### Features
-
-- Add claim notes.
-- View claim notes.
-- Record status changes.
-- Track selected claim updates.
-- Display activity history.
-
-### Technical Demonstrations
-
-- Relational database design
-- CFC-based business logic
-- Database transactions
-- Data integrity
-- Audit-history concepts
-
----
-
-# Database Design
-
-The application will use Microsoft SQL Server.
-
-## Planned Tables
-
-### Policy
-
-Stores fictional insurance policy information.
-
-### Claim
-
-Stores claim information and its relationship
-to an insurance policy.
-
-### Adjuster
-
-Stores fictional adjuster information.
-
-### ClaimNote
-
-Stores notes associated with individual claims.
-
-### ClaimHistory
-
-Stores selected claim activity and status changes.
-
-## Database Development Concepts
-
-- Primary keys
-- Foreign keys
-- Referential integrity
-- SQL joins
-- Parameterized queries using cfqueryparam
-- Stored procedures where appropriate
-- Transactions
-- Exception handling
-
----
-
-# Proposed Repository Structure
+## Proposed Project Structure
 
 ```text
 coldfusion-insurance-claims-management/
 │
 ├── README.md
-│
 ├── Application.cfc
 ├── index.cfm
 │
@@ -430,10 +263,8 @@ coldfusion-insurance-claims-management/
 │
 ├── model/
 │   ├── ClaimService.cfc
-│   ├── PolicyService.cfc
-│   ├── ValidationService.cfc
 │   ├── ClaimDAO.cfc
-│   └── PolicyDAO.cfc
+│   └── ValidationService.cfc
 │
 ├── views/
 │   └── claims/
@@ -448,236 +279,198 @@ coldfusion-insurance-claims-management/
 │
 ├── docs/
 │   ├── architecture.md
-│   ├── business-rules.md
 │   └── framework-compatibility.md
 │
-├── tests/
-│   ├── test-scenarios.md
-│   └── test-results.md
-│
-└── framework/
-    └── README.md
+└── tests/
+    ├── test-scenarios.md
+    └── test-results.md
 ```
 
-The folder structure is provisional and will be
-adjusted after verifying the Model-Glue and ColdSpring
-versions selected for the demonstration.
+This is the planned structure.
 
-Framework dependencies will be documented separately,
-including their versions and licensing requirements.
+I will update it as the application develops
+and the framework configuration is finalized.
 
 ---
 
-# Framework Compatibility Assessment
+## My Development Approach
 
-Before implementing the complete claims application,
-the selected framework versions will be evaluated
-in the target ColdFusion environment.
+I plan to build the application in smaller
+stages rather than implementing all modules
+at once.
 
-## Compatibility Verification
+### Phase 1: Framework Setup
 
-1. Identify the Model-Glue version.
-2. Identify the ColdSpring version.
-3. Review available framework documentation.
-4. Configure a local development environment.
-5. Test Model-Glue application initialization.
-6. Test ColdSpring dependency injection.
-7. Verify controller and service interactions.
-8. Document compatibility issues and resolutions.
+I will start by configuring Model-Glue
+and ColdSpring.
 
-### Verification Status
-
-**Status: Not Yet Tested**
-
-Compatibility and successful execution will be
-reported only after local verification.
-
-If compatibility issues prevent execution,
-the findings will be documented as part of
-the legacy framework assessment.
-
----
-
-# Development Roadmap
-
-## Phase 1: Framework Proof of Concept
-
-- Set up the selected ColdFusion environment.
-- Configure Model-Glue.
-- Configure ColdSpring.
-- Create a basic controller.
-- Create a sample service CFC.
-- Create a basic view.
-- Verify dependency injection and event handling.
-
-**Status:** Planned
-
-## Phase 2: Claims Dashboard
-
-- Create database tables.
-- Add fictional sample records.
-- Configure SQL Server connectivity.
-- Build ClaimService and ClaimDAO.
-- Implement claims listing.
-- Add search and filtering.
-
-**Status:** Planned
-
-## Phase 3: Claim Registration
-
-- Build the registration form.
-- Implement form validation.
-- Create service-layer processing.
-- Insert claim records.
-- Handle database errors.
-
-**Status:** Planned
-
-## Phase 4: Claims Maintenance
-
-- Add claim details.
-- Implement claim status updates.
-- Support claim assignments.
-- Track selected claim activities.
-
-**Status:** Planned
-
-## Phase 5: Testing and Documentation
-
-- Prepare functional test scenarios.
-- Test application modules.
-- Document framework compatibility.
-- Record actual test results.
-- Update the project README.
-
-**Status:** Planned
-
----
-
-# Testing Strategy
-
-Testing will be performed in an isolated
-local development environment.
-
-### Planned Test Scenarios
+The first objective is to verify:
 
 - Application initialization
 - Model-Glue event handling
+- Controller execution
 - ColdSpring dependency injection
-- SQL Server connectivity
-- Claims Dashboard functionality
-- Claim Registration
-- Required-field validation
-- Claim details retrieval
-- Claim status updates
-- Claim assignment
-- Error handling
-- Claim activity tracking
+- Service component initialization
+- View rendering
 
-Test outcomes will be documented only after
-the scenarios have been executed.
+### Phase 2: Claims Dashboard
 
----
+Once the framework integration is working,
+I will create the database tables and
+implement the Claims Dashboard.
 
-# Security and Development Considerations
+### Phase 3: Claim Registration
 
-The project will demonstrate:
+Next, I will implement claim registration,
+validation, and database insert operations.
 
-- Server-side input validation
-- SQL injection prevention using cfqueryparam
-- Context-appropriate output encoding
-- Exception handling
-- Database transaction management
-- Separation of application responsibilities
-- Secure handling of database configuration
-- Avoiding sensitive information disclosure
+### Phase 4: Claims Maintenance
 
-This is an educational implementation
-and is not intended for production deployment.
+I will expand the application with claim
+details, status updates, assignment,
+and activity tracking.
 
----
+### Phase 5: Testing and Documentation
 
-# Known Limitations
+After implementing each module, I will
+test its functionality and document:
 
-- ColdFusion 2018 is a legacy application platform.
-- Framework compatibility has not yet been verified.
-- The application is intended for local demonstration.
-- The sample workflow does not implement every
-  insurance claims processing requirement.
-- Authentication and authorization are not yet implemented.
-- No real insurance customer data will be used.
-- No production readiness or regulatory compliance
-  claims are made.
+- Problems encountered
+- Code changes made
+- Test scenarios
+- Test results
+- Technical lessons learned
 
 ---
 
-# About the Developer
+## Technical Challenges I Want to Explore
 
-**Sravanthi Aitha**
+One reason I chose this project is to revisit
+the framework-based architecture I worked with
+earlier in my career.
 
-Adobe Certified ColdFusion Developer
+Some areas I want to explore include:
 
-Professional Scrum Master (PSM I)
+### Framework Compatibility
 
-14+ Years of IT Experience
+Model-Glue and ColdSpring are older frameworks.
 
-Approximately 7 Years of Insurance-Domain Experience
+I will verify their compatibility with my
+selected ColdFusion environment before
+building the complete application.
 
-### Technical Expertise
+### Dependency Configuration
 
-- Adobe ColdFusion / CFML
-- ColdFusion Components
-- Model-Glue MVC
-- ColdSpring Dependency Injection
-- Microsoft SQL Server
-- Oracle
-- JavaScript, HTML, CSS
-- REST API Integration
-- Enterprise Application Maintenance
-- Application Modernization
-- Production Troubleshooting
+I want to demonstrate how ColdSpring manages
+dependencies between controllers, services,
+and data access components.
+
+### Business Logic Separation
+
+I plan to keep claims processing logic
+inside service components rather than
+placing it directly in presentation pages.
+
+### Database Integration
+
+I will implement database operations using
+parameterized queries and appropriate
+transaction handling.
+
+### Application Troubleshooting
+
+As development progresses, I will document
+actual issues encountered during implementation
+and explain how I investigated and resolved them.
 
 ---
 
-# Related Portfolio Projects
+## Testing
 
-My other GitHub portfolio projects demonstrate:
+**Current Status: Not Yet Tested**
 
-- ColdFusion Application Migration to 2023
-- Legacy Flash Navigation Modernization
-- ColdFusion REST API Integration
+Testing will begin after the initial
+framework setup is implemented.
 
-These projects complement this historical
-enterprise application architecture demonstration.
+I plan to test the application locally,
+starting with framework initialization
+and the Claims Dashboard.
+
+Actual test results will be recorded
+after execution.
+
+I will not mark planned functionality
+as completed until it has been implemented
+and verified.
 
 ---
 
-# References
+## What I Hope to Demonstrate
+
+Through this project, I want to demonstrate
+my experience with:
+
+- Traditional ColdFusion MVC applications
+- Model-Glue event-driven architecture
+- ColdSpring dependency injection
+- Reusable ColdFusion Components
+- SQL Server integration
+- Insurance business functionality
+- Enterprise application maintenance
+- Application troubleshooting
+
+I also want to demonstrate how the
+architectural patterns used in established
+ColdFusion applications can be understood,
+maintained, and improved.
+
+---
+
+## About Me
+
+I'm Sravanthi Aitha, an Adobe Certified
+ColdFusion Developer with over 14 years
+of professional IT experience.
+
+My experience includes enterprise application
+development, database integration, application
+modernization, and production troubleshooting.
+
+I have approximately seven years of experience
+working with insurance business applications.
+
+I enjoy understanding business requirements,
+working with established applications, and
+finding practical solutions to technical problems.
+
+---
+
+## References
 
 - Model-Glue Framework:
-  https://github.com/modelglue
+  https://github.com/modelglue/modelglue-framework
 
 - ColdSpring Framework:
-  https://github.com/coldspringframework
+  https://github.com/coldspringframework/coldspring1
 
 - Adobe ColdFusion Documentation:
   https://helpx.adobe.com/coldfusion/
 
 ---
 
-# Disclaimer
+## Disclaimer
 
-This repository contains independently developed
-educational and technical portfolio examples
-inspired by professional experience.
+This is an independently developed portfolio project
+inspired by my professional experience.
 
-It does not reproduce Markel Insurance's
-proprietary application code, internal architecture,
-business rules, confidential documentation,
-or production data.
+It is not a reproduction of any application
+developed for Markel Insurance.
 
-All policy information, claim records, adjusters,
-and business scenarios are fictional.
+The project will use fictional policies,
+claim records, adjusters, and business rules.
 
-The application is not intended for processing
-actual insurance claims.
+No proprietary employer code, confidential
+information, or production data is included.
+
+The application is intended for educational
+and portfolio demonstration purposes only.
